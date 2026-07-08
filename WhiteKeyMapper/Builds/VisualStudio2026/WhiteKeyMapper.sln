@@ -1,0 +1,46 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 11.00
+# Visual Studio Version 18
+
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "WhiteKeyMapper - Standalone Plugin", "WhiteKeyMapper_StandalonePlugin.vcxproj", "{829316FA-D4AC-0AD9-F633-572E5700AE32}"
+	ProjectSection(ProjectDependencies) = postProject
+		{D6ADDF6D-CEF8-E88C-DBEF-EE4613FD3D0D} = {D6ADDF6D-CEF8-E88C-DBEF-EE4613FD3D0D}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "WhiteKeyMapper - VST3", "WhiteKeyMapper_VST3.vcxproj", "{5E7A3E99-2099-E6AD-D6DE-9A8DCE7558A8}"
+	ProjectSection(ProjectDependencies) = postProject
+		{D6ADDF6D-CEF8-E88C-DBEF-EE4613FD3D0D} = {D6ADDF6D-CEF8-E88C-DBEF-EE4613FD3D0D}
+		{E6CD0B56-EFDD-1B3F-8887-D30DE6710D8A} = {E6CD0B56-EFDD-1B3F-8887-D30DE6710D8A}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "WhiteKeyMapper - Shared Code", "WhiteKeyMapper_SharedCode.vcxproj", "{D6ADDF6D-CEF8-E88C-DBEF-EE4613FD3D0D}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "WhiteKeyMapper - VST3 Manifest Helper", "WhiteKeyMapper_VST3ManifestHelper.vcxproj", "{E6CD0B56-EFDD-1B3F-8887-D30DE6710D8A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5E7A3E99-2099-E6AD-D6DE-9A8DCE7558A8}.Debug|x64.ActiveCfg = Debug|x64
+		{5E7A3E99-2099-E6AD-D6DE-9A8DCE7558A8}.Debug|x64.Build.0 = Debug|x64
+		{5E7A3E99-2099-E6AD-D6DE-9A8DCE7558A8}.Release|x64.ActiveCfg = Release|x64
+		{5E7A3E99-2099-E6AD-D6DE-9A8DCE7558A8}.Release|x64.Build.0 = Release|x64
+		{829316FA-D4AC-0AD9-F633-572E5700AE32}.Debug|x64.ActiveCfg = Debug|x64
+		{829316FA-D4AC-0AD9-F633-572E5700AE32}.Debug|x64.Build.0 = Debug|x64
+		{829316FA-D4AC-0AD9-F633-572E5700AE32}.Release|x64.ActiveCfg = Release|x64
+		{829316FA-D4AC-0AD9-F633-572E5700AE32}.Release|x64.Build.0 = Release|x64
+		{D6ADDF6D-CEF8-E88C-DBEF-EE4613FD3D0D}.Debug|x64.ActiveCfg = Debug|x64
+		{D6ADDF6D-CEF8-E88C-DBEF-EE4613FD3D0D}.Debug|x64.Build.0 = Debug|x64
+		{D6ADDF6D-CEF8-E88C-DBEF-EE4613FD3D0D}.Release|x64.ActiveCfg = Release|x64
+		{D6ADDF6D-CEF8-E88C-DBEF-EE4613FD3D0D}.Release|x64.Build.0 = Release|x64
+		{E6CD0B56-EFDD-1B3F-8887-D30DE6710D8A}.Debug|x64.ActiveCfg = Debug|Win32
+		{E6CD0B56-EFDD-1B3F-8887-D30DE6710D8A}.Debug|x64.Build.0 = Debug|Win32
+		{E6CD0B56-EFDD-1B3F-8887-D30DE6710D8A}.Release|x64.ActiveCfg = Release|Win32
+		{E6CD0B56-EFDD-1B3F-8887-D30DE6710D8A}.Release|x64.Build.0 = Release|Win32
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
