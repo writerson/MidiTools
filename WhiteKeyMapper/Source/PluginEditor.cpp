@@ -5,7 +5,7 @@
 WhiteKeyMapperAudioProcessorEditor::WhiteKeyMapperAudioProcessorEditor(WhiteKeyMapperAudioProcessor& p)
     : AudioProcessorEditor(&p), audioProcessor(p)
 {
-    titleLabel.setText("WhiteKeyMapper", juce::dontSendNotification);
+    titleLabel.setText("Whitekey ReMapper for Chromatic Scale", juce::dontSendNotification);
     titleLabel.setJustificationType(juce::Justification::centred);
     addAndMakeVisible(titleLabel);
 
@@ -41,15 +41,23 @@ WhiteKeyMapperAudioProcessorEditor::WhiteKeyMapperAudioProcessorEditor(WhiteKeyM
     populateBaseNoteList();
     populateTransposeList();
 
-    midiInputBox.onChange = [this]
+    midiInputBox.onChange = [this]()
         {
-            audioProcessor.openMidiInputByName(midiInputBox.getText());
+            if (midiInputBox.getSelectedId() == 1)
+                audioProcessor.closeMidiInput();
+            else
+                audioProcessor.openMidiInputByName(midiInputBox.getText());
+
             updateStatus();
         };
 
-    midiOutputBox.onChange = [this]
+    midiOutputBox.onChange = [this]()
         {
-            audioProcessor.openMidiOutputByName(midiOutputBox.getText());
+            if (midiOutputBox.getSelectedId() == 1)
+                audioProcessor.closeMidiOutput();
+            else
+                audioProcessor.openMidiOutputByName(midiOutputBox.getText());
+
             updateStatus();
         };
 
@@ -82,8 +90,8 @@ void WhiteKeyMapperAudioProcessorEditor::populateMidiDeviceLists()
     midiInputBox.clear(juce::dontSendNotification);
     midiOutputBox.clear(juce::dontSendNotification);
 
-    midiInputBox.addItem("None", 1);
-    midiOutputBox.addItem("None", 1);
+    midiInputBox.addItem("Select MIDI Input...", 1);
+    midiOutputBox.addItem("Select MIDI Output...", 1);
 
     int itemId = 2;
 
@@ -95,14 +103,17 @@ void WhiteKeyMapperAudioProcessorEditor::populateMidiDeviceLists()
     for (const auto& output : juce::MidiOutput::getAvailableDevices())
         midiOutputBox.addItem(output.name, itemId++);
 
-    midiInputBox.setText(audioProcessor.getSelectedMidiInputName(), juce::dontSendNotification);
-    midiOutputBox.setText(audioProcessor.getSelectedMidiOutputName(), juce::dontSendNotification);
-
-    if (midiInputBox.getText().isEmpty())
+    if (audioProcessor.getSelectedMidiInputName() == "None")
         midiInputBox.setSelectedId(1, juce::dontSendNotification);
+    else
+        midiInputBox.setText(audioProcessor.getSelectedMidiInputName(),
+            juce::dontSendNotification);
 
-    if (midiOutputBox.getText().isEmpty())
+    if (audioProcessor.getSelectedMidiOutputName() == "None")
         midiOutputBox.setSelectedId(1, juce::dontSendNotification);
+    else
+        midiOutputBox.setText(audioProcessor.getSelectedMidiOutputName(),
+            juce::dontSendNotification);
 }
 
 void WhiteKeyMapperAudioProcessorEditor::populateBaseNoteList()
