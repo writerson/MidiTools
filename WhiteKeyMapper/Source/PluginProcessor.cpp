@@ -23,10 +23,7 @@ WhiteKeyMapperAudioProcessor::~WhiteKeyMapperAudioProcessor()
 }
 
 //==============================================================================
-const juce::String WhiteKeyMapperAudioProcessor::getName() const
-{
-    return JucePlugin_Name;
-}
+const juce::String WhiteKeyMapperAudioProcessor::getName() const { return JucePlugin_Name; }
 
 bool WhiteKeyMapperAudioProcessor::acceptsMidi() const
 {
@@ -55,37 +52,13 @@ bool WhiteKeyMapperAudioProcessor::isMidiEffect() const
 #endif
 }
 
-double WhiteKeyMapperAudioProcessor::getTailLengthSeconds() const
-{
-    return 0.0;
-}
+double WhiteKeyMapperAudioProcessor::getTailLengthSeconds() const { return 0.0; }
 
-//==============================================================================
-int WhiteKeyMapperAudioProcessor::getNumPrograms()
-{
-    return 1;
-}
-
-int WhiteKeyMapperAudioProcessor::getCurrentProgram()
-{
-    return 0;
-}
-
-void WhiteKeyMapperAudioProcessor::setCurrentProgram(int index)
-{
-    juce::ignoreUnused(index);
-}
-
-const juce::String WhiteKeyMapperAudioProcessor::getProgramName(int index)
-{
-    juce::ignoreUnused(index);
-    return {};
-}
-
-void WhiteKeyMapperAudioProcessor::changeProgramName(int index, const juce::String& newName)
-{
-    juce::ignoreUnused(index, newName);
-}
+int WhiteKeyMapperAudioProcessor::getNumPrograms() { return 1; }
+int WhiteKeyMapperAudioProcessor::getCurrentProgram() { return 0; }
+void WhiteKeyMapperAudioProcessor::setCurrentProgram(int index) { juce::ignoreUnused(index); }
+const juce::String WhiteKeyMapperAudioProcessor::getProgramName(int index) { juce::ignoreUnused(index); return {}; }
+void WhiteKeyMapperAudioProcessor::changeProgramName(int index, const juce::String& newName) { juce::ignoreUnused(index, newName); }
 
 //==============================================================================
 void WhiteKeyMapperAudioProcessor::prepareToPlay(double sampleRate, int samplesPerBlock)
@@ -93,9 +66,7 @@ void WhiteKeyMapperAudioProcessor::prepareToPlay(double sampleRate, int samplesP
     juce::ignoreUnused(sampleRate, samplesPerBlock);
 }
 
-void WhiteKeyMapperAudioProcessor::releaseResources()
-{
-}
+void WhiteKeyMapperAudioProcessor::releaseResources() {}
 
 #ifndef JucePlugin_PreferredChannelConfigurations
 bool WhiteKeyMapperAudioProcessor::isBusesLayoutSupported(const BusesLayout& layouts) const
@@ -125,14 +96,14 @@ int WhiteKeyMapperAudioProcessor::mapWhiteKeyToChromatic(int noteNumber, int bas
         {
             switch (semitone)
             {
-            case 0:  return 0; // C
-            case 2:  return 1; // D
-            case 4:  return 2; // E
-            case 5:  return 3; // F
-            case 7:  return 4; // G
-            case 9:  return 5; // A
-            case 11: return 6; // B
-            default: return -1; // Black key
+            case 0:  return 0;
+            case 2:  return 1;
+            case 4:  return 2;
+            case 5:  return 3;
+            case 7:  return 4;
+            case 9:  return 5;
+            case 11: return 6;
+            default: return -1;
             }
         };
 
@@ -153,9 +124,7 @@ int WhiteKeyMapperAudioProcessor::mapWhiteKeyToChromatic(int noteNumber, int bas
     const int inputWhiteNumber = inputOctave * 7 + inputWhiteIndex;
     const int baseWhiteNumber = baseOctave * 7 + baseWhiteIndex;
 
-    const int whiteDistanceFromBase = inputWhiteNumber - baseWhiteNumber;
-
-    return baseNote + whiteDistanceFromBase;
+    return baseNote + (inputWhiteNumber - baseWhiteNumber);
 }
 
 juce::MidiBuffer WhiteKeyMapperAudioProcessor::processMidiBuffer(const juce::MidiBuffer& inputBuffer)
@@ -196,7 +165,6 @@ void WhiteKeyMapperAudioProcessor::processBlock(juce::AudioBuffer<float>& buffer
 }
 
 //==============================================================================
-// Standalone MIDI input callback
 void WhiteKeyMapperAudioProcessor::handleIncomingMidiMessage(juce::MidiInput* source,
     const juce::MidiMessage& message)
 {
@@ -227,9 +195,7 @@ bool WhiteKeyMapperAudioProcessor::openMidiInputByName(const juce::String& devic
         return true;
     }
 
-    auto devices = juce::MidiInput::getAvailableDevices();
-
-    for (const auto& device : devices)
+    for (const auto& device : juce::MidiInput::getAvailableDevices())
     {
         if (device.name == deviceName)
         {
@@ -258,9 +224,7 @@ bool WhiteKeyMapperAudioProcessor::openMidiOutputByName(const juce::String& devi
         return true;
     }
 
-    auto devices = juce::MidiOutput::getAvailableDevices();
-
-    for (const auto& device : devices)
+    for (const auto& device : juce::MidiOutput::getAvailableDevices())
     {
         if (device.name == deviceName)
         {
@@ -295,62 +259,31 @@ void WhiteKeyMapperAudioProcessor::closeMidiOutput()
     selectedMidiOutputName = "None";
 }
 
-juce::String WhiteKeyMapperAudioProcessor::getSelectedMidiInputName() const
-{
-    return selectedMidiInputName;
-}
-
-juce::String WhiteKeyMapperAudioProcessor::getSelectedMidiOutputName() const
-{
-    return selectedMidiOutputName;
-}
-
-bool WhiteKeyMapperAudioProcessor::isMidiInputOpen() const
-{
-    return midiInput != nullptr;
-}
-
-bool WhiteKeyMapperAudioProcessor::isMidiOutputOpen() const
-{
-    return midiOutput != nullptr;
-}
+juce::String WhiteKeyMapperAudioProcessor::getSelectedMidiInputName() const { return selectedMidiInputName; }
+juce::String WhiteKeyMapperAudioProcessor::getSelectedMidiOutputName() const { return selectedMidiOutputName; }
+bool WhiteKeyMapperAudioProcessor::isMidiInputOpen() const { return midiInput != nullptr; }
+bool WhiteKeyMapperAudioProcessor::isMidiOutputOpen() const { return midiOutput != nullptr; }
 
 //==============================================================================
-void WhiteKeyMapperAudioProcessor::setMappingEnabled(bool shouldBeEnabled)
-{
-    mappingEnabled = shouldBeEnabled;
-}
-
-bool WhiteKeyMapperAudioProcessor::getMappingEnabled() const
-{
-    return mappingEnabled;
-}
+void WhiteKeyMapperAudioProcessor::setMappingEnabled(bool shouldBeEnabled) { mappingEnabled = shouldBeEnabled; }
+bool WhiteKeyMapperAudioProcessor::getMappingEnabled() const { return mappingEnabled; }
 
 void WhiteKeyMapperAudioProcessor::setBaseNote(int midiNoteNumber)
 {
     baseNote = juce::jlimit(0, 127, midiNoteNumber);
 }
 
-int WhiteKeyMapperAudioProcessor::getBaseNote() const
-{
-    return baseNote;
-}
+int WhiteKeyMapperAudioProcessor::getBaseNote() const { return baseNote; }
 
 void WhiteKeyMapperAudioProcessor::setTransposeSemitones(int semitones)
 {
     transposeSemitones = juce::jlimit(-48, 48, semitones);
 }
 
-int WhiteKeyMapperAudioProcessor::getTransposeSemitones() const
-{
-    return transposeSemitones;
-}
+int WhiteKeyMapperAudioProcessor::getTransposeSemitones() const { return transposeSemitones; }
 
 //==============================================================================
-bool WhiteKeyMapperAudioProcessor::hasEditor() const
-{
-    return true;
-}
+bool WhiteKeyMapperAudioProcessor::hasEditor() const { return true; }
 
 juce::AudioProcessorEditor* WhiteKeyMapperAudioProcessor::createEditor()
 {
@@ -365,8 +298,6 @@ void WhiteKeyMapperAudioProcessor::getStateInformation(juce::MemoryBlock& destDa
     state->setAttribute("mappingEnabled", mappingEnabled);
     state->setAttribute("baseNote", baseNote);
     state->setAttribute("transposeSemitones", transposeSemitones);
-    state->setAttribute("selectedMidiInputName", selectedMidiInputName);
-    state->setAttribute("selectedMidiOutputName", selectedMidiOutputName);
 
     copyXmlToBinary(*state, destData);
 }
@@ -385,8 +316,11 @@ void WhiteKeyMapperAudioProcessor::setStateInformation(const void* data, int siz
     baseNote = state->getIntAttribute("baseNote", 36);
     transposeSemitones = state->getIntAttribute("transposeSemitones", 0);
 
-    selectedMidiInputName = state->getStringAttribute("selectedMidiInputName", "None");
-    selectedMidiOutputName = state->getStringAttribute("selectedMidiOutputName", "None");
+    selectedMidiInputName = "None";
+    selectedMidiOutputName = "None";
+
+    closeMidiInput();
+    closeMidiOutput();
 }
 
 //==============================================================================
