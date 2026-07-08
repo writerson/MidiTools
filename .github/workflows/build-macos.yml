@@ -1,0 +1,40 @@
+name: Build macOS
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-macos:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout MidiTools
+        uses: actions/checkout@v4
+
+      - name: Checkout JUCE
+        uses: actions/checkout@v4
+        with:
+          repository: juce-framework/JUCE
+          path: JUCE
+
+      - name: Configure
+        run: |
+          cmake -B build-macos -S WhiteKeyMapper \
+            -DJUCE_DIR="${GITHUB_WORKSPACE}/JUCE" \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_OSX_ARCHITECTURES="x86_64;arm64"
+
+      - name: Build
+        run: |
+          cmake --build build-macos --config Release
+
+      - name: Upload macOS artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: WhiteKeyMapper-macos
+          path: |
+            build-macos/WhiteKeyMapper_artefacts/Release/Standalone/WhiteKeyMapper.app
+            build-macos/WhiteKeyMapper_artefacts/Release/VST3/WhiteKeyMapper.vst3
+            build-macos/WhiteKeyMapper_artefacts/Release/AU/WhiteKeyMapper.component
