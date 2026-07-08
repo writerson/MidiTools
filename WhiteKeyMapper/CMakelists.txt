@@ -7,6 +7,12 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 add_subdirectory(${JUCE_DIR} JUCE)
 
+if(APPLE)
+   set(PLUGIN_FORMATS Standalone VST3 AU)
+else()
+   set(PLUGIN_FORMATS Standalone VST3)
+endif()
+
 juce_add_plugin(WhiteKeyMapper
     COMPANY_NAME "MidiTools"
     IS_SYNTH FALSE
@@ -17,7 +23,7 @@ juce_add_plugin(WhiteKeyMapper
     COPY_PLUGIN_AFTER_BUILD TRUE
     PLUGIN_MANUFACTURER_CODE Wkey
     PLUGIN_CODE Wkmp
-    FORMATS Standalone VST3 AU
+    FORMATS ${PLUGIN_FORMATS}
     PRODUCT_NAME "WhiteKeyMapper"
 )
 

@@ -1,17 +1,21 @@
-name: Build macOS
+name: Build Release
 
 on:
   workflow_dispatch:
   push:
     branches: [ main ]
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
 
 jobs:
   build-macos:
     runs-on: macos-latest
 
     steps:
-      - name: Checkout MidiTools
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
       - name: Checkout JUCE
         uses: actions/checkout@v4
@@ -19,22 +23,70 @@ jobs:
           repository: juce-framework/JUCE
           path: JUCE
 
-      - name: Configure
+      - name: Configure macOS
         run: |
           cmake -B build-macos -S WhiteKeyMapper \
             -DJUCE_DIR="${GITHUB_WORKSPACE}/JUCE" \
             -DCMAKE_BUILD_TYPE=Release \
             -DCMAKE_OSX_ARCHITECTURES="x86_64;arm64"
 
-      - name: Build
-        run: |
-          cmake --build build-macos --config Release
+      - name: Build macOS
+        run: cmake --build build-macos --config Release
 
-      - name: Upload macOS artifacts
-        uses: actions/upload-artifact@v4
+      - name: Package macOS
+        run: |
+          mkdir -p dist/WhiteKeyMapper-macOS
+          cp -R build-macos/WhiteKeyMapper_artefacts/Release/Standalone dist/WhiteKeyMapper-macOS/
+          cp -R build-macos/WhiteKeyMapper_artefacts/Release/VST3 dist/WhiteKeyMapper-macOS/
+          cp -R build-macos/WhiteKeyMapper_artefacts/Release/AU dist/WhiteKeyMapper-macOS/
+          cd dist
+          zip -r WhiteKeyMapper-macOS.zip WhiteKeyMapper-macOS
+
+      - uses: actions/upload-artifact@v4
         with:
-          name: WhiteKeyMapper-macos
-          path: |
-            build-macos/WhiteKeyMapper_artefacts/Release/Standalone/WhiteKeyMapper.app
-            build-macos/WhiteKeyMapper_artefacts/Release/VST3/WhiteKeyMapper.vst3
-            build-macos/WhiteKeyMapper_artefacts/Release/AU/WhiteKeyMapper.component
+          name: WhiteKeyMapper-macOS
+          path: dist/WhiteKeyMapper-macOS.zip
+
+      - name: Upload macOS to Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/WhiteKeyMapper-macOS.zip
+
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Checkout JUCE
+        uses: actions/checkout@v4
+        with:
+          repository: juce-framework/JUCE
+          path: JUCE
+
+      - name: Configure Windows
+        run: |
+          cmake -B build-windows -S WhiteKeyMapper -DJUCE_DIR="${{ github.workspace }}\JUCE"
+
+      - name: Build Windows
+        run: cmake --build build-windows --config Release
+
+      - name: Package Windows
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist/WhiteKeyMapper-Windows
+          Copy-Item -Recurse build-windows/WhiteKeyMapper_artefacts/Release/Standalone dist/WhiteKeyMapper-Windows/
+          Copy-Item -Recurse build-windows/WhiteKeyMapper_artefacts/Release/VST3 dist/WhiteKeyMapper-Windows/
+          Compress-Archive -Path dist/WhiteKeyMapper-Windows -DestinationPath dist/WhiteKeyMapper-Windows.zip -Force
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WhiteKeyMapper-Windows
+          path: dist/WhiteKeyMapper-Windows.zip
+
+      - name: Upload Windows to Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/WhiteKeyMapper-Windows.zip
