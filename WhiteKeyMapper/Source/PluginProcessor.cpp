@@ -96,14 +96,14 @@ int WhiteKeyMapperAudioProcessor::mapWhiteKeyToChromatic(int noteNumber, int bas
         {
             switch (semitone)
             {
-            case 0:  return 0;
-            case 2:  return 1;
-            case 4:  return 2;
-            case 5:  return 3;
-            case 7:  return 4;
-            case 9:  return 5;
-            case 11: return 6;
-            default: return -1;
+            case 0:  return 0; // C
+            case 2:  return 1; // D
+            case 4:  return 2; // E
+            case 5:  return 3; // F
+            case 7:  return 4; // G
+            case 9:  return 5; // A
+            case 11: return 6; // B
+            default: return -1; // Black key
             }
         };
 
@@ -114,17 +114,16 @@ int WhiteKeyMapperAudioProcessor::mapWhiteKeyToChromatic(int noteNumber, int bas
     if (inputWhiteIndex < 0)
         return -1;
 
-    const int baseOctave = baseNote / 12;
-    const int baseSemitone = baseNote % 12;
-    const int baseWhiteIndex = getWhiteIndex(baseSemitone);
-
-    if (baseWhiteIndex < 0)
-        return -1;
-
     const int inputWhiteNumber = inputOctave * 7 + inputWhiteIndex;
-    const int baseWhiteNumber = baseOctave * 7 + baseWhiteIndex;
 
-    return baseNote + (inputWhiteNumber - baseWhiteNumber);
+    // Physical C of the selected base note octave is the reference.
+    // Base Note is the output start note, not a physical white-key anchor.
+    const int baseOctave = baseNote / 12;
+    const int referenceWhiteNumber = baseOctave * 7;
+
+    const int whiteDistanceFromReferenceC = inputWhiteNumber - referenceWhiteNumber;
+
+    return baseNote + whiteDistanceFromReferenceC;
 }
 
 juce::MidiBuffer WhiteKeyMapperAudioProcessor::processMidiBuffer(const juce::MidiBuffer& inputBuffer)
