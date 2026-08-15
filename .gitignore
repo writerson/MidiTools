@@ -27,3 +27,18 @@ Desktop.ini
 # Temporary
 *.tmp
 *.bak
+# AirRibbon / JUCE
+AirRibbon/LeapRibbonMidiFx/Source/source/
+AirRibbon/LeapRibbonMidiFx/Source/source.zip
+
+# JUCE / plugin build artifacts
+**/*.vst3
+**/*.pdb
+**/*.ilk
+**/*.obj
+**/*.dll
+**/*.exe
+
+# CMake generated build directories
+**/build/
+**/cmake-build-*/
