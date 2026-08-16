@@ -1,0 +1,82 @@
+name: Build AirRibbon
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    tags:
+      - "airribbon-v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout MidiTools
+        uses: actions/checkout@v4
+
+      - name: Checkout JUCE
+        uses: actions/checkout@v4
+        with:
+          repository: juce-framework/JUCE
+          path: JUCE
+
+      - name: Configure AirRibbon
+        shell: pwsh
+        run: |
+          cmake -B build-airribbon `
+            -S AirRibbon/LeapRibbonMidiFx `
+            -DJUCE_DIR="${{ github.workspace }}/JUCE" `
+            -DLEAP_SDK_DIR="${{ github.workspace }}/AirRibbon/LeapRibbonMidiFx/LeapSDK"
+
+      - name: Build AirRibbon
+        shell: pwsh
+        run: |
+          cmake --build build-airribbon --config Release
+
+      - name: Package AirRibbon
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist/AirRibbon-Windows
+
+          Copy-Item `
+            -Recurse `
+            "build-airribbon/LeapRibbonMidiFx_artefacts/Release/VST3" `
+            "dist/AirRibbon-Windows/"
+
+          if (Test-Path "build-airribbon/LeapRibbonMidiFx_artefacts/Release/Standalone") {
+            Copy-Item `
+              -Recurse `
+              "build-airribbon/LeapRibbonMidiFx_artefacts/Release/Standalone" `
+              "dist/AirRibbon-Windows/"
+          }
+
+          Copy-Item `
+            "AirRibbon/LeapRibbonMidiFx/LeapSDK/lib/x64/LeapC.dll" `
+            "dist/AirRibbon-Windows/LeapC.dll"
+
+          Copy-Item `
+            "AirRibbon/README.md" `
+            "dist/AirRibbon-Windows/README.md"
+
+          Compress-Archive `
+            -Path "dist/AirRibbon-Windows" `
+            -DestinationPath "dist/AirRibbon-Windows.zip" `
+            -Force
+
+      - name: Upload AirRibbon Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AirRibbon-Windows
+          path: dist/AirRibbon-Windows.zip
+
+      - name: Create AirRibbon Release
+        if: startsWith(github.ref, 'refs/tags/airribbon-v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/AirRibbon-Windows.zip
+          generate_release_notes: true

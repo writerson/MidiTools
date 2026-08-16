@@ -42,3 +42,17 @@ AirRibbon/LeapRibbonMidiFx/Source/source.zip
 # CMake generated build directories
 **/build/
 **/cmake-build-*/
+
+# AirRibbon LeapSDK files required by GitHub Actions
+!AirRibbon/LeapRibbonMidiFx/LeapSDK/include/LeapC.h
+!AirRibbon/LeapRibbonMidiFx/LeapSDK/lib/x64/LeapC.lib
+!AirRibbon/LeapRibbonMidiFx/LeapSDK/lib/x64/LeapC.dll
+
+# Allow AirRibbon LeapSDK required by GitHub Actions
+!AirRibbon/LeapRibbonMidiFx/LeapSDK/
+!AirRibbon/LeapRibbonMidiFx/LeapSDK/include/
+!AirRibbon/LeapRibbonMidiFx/LeapSDK/include/LeapC.h
+!AirRibbon/LeapRibbonMidiFx/LeapSDK/lib/
+!AirRibbon/LeapRibbonMidiFx/LeapSDK/lib/x64/
+!AirRibbon/LeapRibbonMidiFx/LeapSDK/lib/x64/LeapC.lib
+!AirRibbon/LeapRibbonMidiFx/LeapSDK/lib/x64/LeapC.dll

@@ -18,7 +18,14 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 # └── LeapSDK/
 # --------------------------------------------------------------------------
 
-add_subdirectory(JUCE)
+set(
+    JUCE_DIR
+    "${CMAKE_SOURCE_DIR}/JUCE"
+    CACHE PATH
+    "Path to JUCE source directory"
+)
+
+add_subdirectory("${JUCE_DIR}" JUCE)
 
 # --------------------------------------------------------------------------
 # Ultraleap / LeapC SDK
