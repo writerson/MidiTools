@@ -80,3 +80,66 @@ jobs:
         with:
           files: dist/AirRibbon-Windows.zip
           generate_release_notes: true
+
+build-macos:
+    runs-on: macos-15-intel
+
+    steps:
+      - name: Checkout MidiTools
+        uses: actions/checkout@v4
+
+      - name: Checkout JUCE
+        uses: actions/checkout@v4
+        with:
+          repository: juce-framework/JUCE
+          path: JUCE
+
+      - name: Configure AirRibbon macOS
+        run: |
+          cmake -B build-airribbon-macos \
+            -S AirRibbon/LeapRibbonMidiFx \
+            -DJUCE_DIR="${GITHUB_WORKSPACE}/JUCE" \
+            -DLEAP_SDK_DIR="${GITHUB_WORKSPACE}/AirRibbon/LeapRibbonMidiFx/LeapSDK" \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_OSX_ARCHITECTURES=x86_64
+
+      - name: Build AirRibbon macOS
+        run: |
+          cmake --build build-airribbon-macos --config Release
+
+      - name: Package AirRibbon macOS
+        run: |
+          mkdir -p dist/AirRibbon-macOS
+
+          cp -R \
+            build-airribbon-macos/LeapRibbonMidiFx_artefacts/Release/VST3 \
+            dist/AirRibbon-macOS/
+
+          if [ -d "build-airribbon-macos/LeapRibbonMidiFx_artefacts/Release/Standalone" ]; then
+            cp -R \
+              build-airribbon-macos/LeapRibbonMidiFx_artefacts/Release/Standalone \
+              dist/AirRibbon-macOS/
+          fi
+
+          cp \
+            AirRibbon/LeapRibbonMidiFx/LeapSDK/lib/libLeapC.dylib \
+            dist/AirRibbon-macOS/libLeapC.dylib
+
+          cp \
+            AirRibbon/README.md \
+            dist/AirRibbon-macOS/README.md
+
+          cd dist
+          zip -r AirRibbon-macOS.zip AirRibbon-macOS
+
+      - name: Upload AirRibbon macOS Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AirRibbon-macOS
+          path: dist/AirRibbon-macOS.zip
+
+      - name: Add macOS to AirRibbon Release
+        if: startsWith(github.ref, 'refs/tags/airribbon-v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/AirRibbon-macOS.zip
