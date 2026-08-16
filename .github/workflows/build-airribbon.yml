@@ -81,7 +81,7 @@ jobs:
           files: dist/AirRibbon-Windows.zip
           generate_release_notes: true
 
-build-macos:
+  build-macos:
     runs-on: macos-15-intel
 
     steps:
