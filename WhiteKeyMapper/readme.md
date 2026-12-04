@@ -2,7 +2,7 @@
 
 ## WhiteKeyMapper
 
-A professional MIDI note mapping tool developed with JUCE.
+A professional MIDI note mapping tool developed with JUCE. The idea of WhiteKeyMapper was inspired from Mr. Çağlayan YILDIZ
 
 Current features:
 
